@@ -200,11 +200,14 @@ def iniciar_mqtt():
         cliente.tls_set()
 
         try:
-            cliente.connect(
+            print("Tentando conectar ao broker MQTT...")
+            resultado = cliente.connect(
                 MQTT_HOST,
                 MQTT_PORT,
                 keepalive=60
             )
+
+            print("Resultado da conexão:", resultado)
 
             cliente.loop_start()
 
