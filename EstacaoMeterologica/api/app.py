@@ -276,12 +276,18 @@ def historico():
 
 
 # =====================================
-# EXECUÇÃO
+# INICIALIZAÇÃO DO MQTT
+# =====================================
+
+# Executa também quando o Gunicorn importar o app.
+iniciar_mqtt()
+
+
+# =====================================
+# EXECUÇÃO LOCAL
 # =====================================
 
 if __name__ == "__main__":
-
-    iniciar_mqtt()
 
     app.run(
         host="0.0.0.0",
