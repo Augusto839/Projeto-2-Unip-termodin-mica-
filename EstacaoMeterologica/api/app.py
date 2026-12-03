@@ -151,21 +151,22 @@ def ao_conectar(client, userdata, flags, reason_code, properties):
 
 def ao_receber_mensagem(client, userdata, mensagem):
 
+    print("MENSAGEM MQTT RECEBIDA!")
+    print("Tópico:", mensagem.topic)
+
     try:
-        dados = json.loads(mensagem.payload.decode("utf-8"))
+        conteudo = mensagem.payload.decode("utf-8")
+        print("Payload recebido:", conteudo)
+
+        dados = json.loads(conteudo)
 
         salvar_medicao(dados)
 
         print("Medição MQTT armazenada:", dados)
 
-    except (json.JSONDecodeError, UnicodeDecodeError):
-        print("Mensagem MQTT não contém JSON válido")
+    except Exception as erro:
+        print("ERRO AO PROCESSAR MENSAGEM MQTT:", repr(erro))
 
-    except ValueError as erro:
-        print("Medição rejeitada:", erro)
-
-    except sqlite3.Error as erro:
-        print("Erro no banco SQLite:", erro)
 
 
 def iniciar_mqtt():
