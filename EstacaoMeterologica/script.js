@@ -1,5 +1,5 @@
 
-const SERVIDOR = "http://127.0.0.1:5000/dados";
+const SERVIDOR = "https://projeto-2-unip-termodin-mica.onrender.com/dados";
 
 async function atualizarDados() {
 
